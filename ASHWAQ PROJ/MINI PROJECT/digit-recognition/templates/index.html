@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handwritten Digit Recognition</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="animated-bg-waves">
+        <svg width="100%" height="100%" viewBox="0 0 1440 320" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0;z-index:0;">
+            <path fill="#00C6FF" fill-opacity="0.3" d="M0,160L60,170.7C120,181,240,203,360,197.3C480,192,600,160,720,133.3C840,107,960,85,1080,101.3C1200,117,1320,171,1380,197.3L1440,224L1440,0L1380,0C1320,0,1200,0,1080,0C960,0,840,0,720,0C600,0,480,0,360,0C240,0,120,0,60,0L0,0Z"></path>
+            <path fill="#fc5c7d" fill-opacity="0.2" d="M0,224L60,197.3C120,171,240,117,360,101.3C480,85,600,107,720,133.3C840,160,960,192,1080,197.3C1200,203,1320,181,1380,170.7L1440,160L1440,0L1380,0C1320,0,1200,0,1080,0C960,0,840,0,720,0C600,0,480,0,360,0C240,0,120,0,60,0L0,0Z"></path>
+        </svg>
+    </div>
+    <div class="container">
+        <header class="animated-section">
+            <h1>Handwritten Digit Recognition</h1>
+            <p>Draw a digit (0-9) in the canvas below and click "Recognize" to see the prediction</p>
+        </header>
+        
+        <main>
+            <div class="canvas-container animated-section">
+                <canvas id="drawing-canvas" width="280" height="280"></canvas>
+                <div class="canvas-tools">
+                    <button id="clear-button">Clear</button>
+                    <button id="recognize-button">Recognize</button>
+                </div>
+            </div>
+            <div class="tips-section animated-section">
+                <ul class="tips-list">
+                    <li>Draw clearly for best results!</li>
+                    <li>Try different styles of digits.</li>
+                    <li>Use the feedback buttons to help improve the model.</li>
+                </ul>
+            </div>
+            <div class="result-container animated-section">
+                <div id="result-display">
+                    <div class="prediction-box animated-section">
+                        <h2>Prediction</h2>
+                        <div id="predicted-digit">-</div>
+                        <div id="confidence">Confidence: -</div>
+                    </div>
+                    <div class="all-scores-box animated-section">
+                        <h3>All Possible Predictions</h3>
+                        <p class="scores-desc">See the model's confidence for each digit below. The highest bar is the model's top guess.</p>
+                        <div class="scores-grid">
+                            <!-- Animated bar chart will be inserted here by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+                <div class="feedback-section animated-section">
+                    <h3>Provide Feedback</h3>
+                    <p>If the prediction is wrong, select the correct digit:</p>
+                    <div class="digit-buttons">
+                        <button class="digit-btn" data-digit="0">0</button>
+                        <button class="digit-btn" data-digit="1">1</button>
+                        <button class="digit-btn" data-digit="2">2</button>
+                        <button class="digit-btn" data-digit="3">3</button>
+                        <button class="digit-btn" data-digit="4">4</button>
+                        <button class="digit-btn" data-digit="5">5</button>
+                        <button class="digit-btn" data-digit="6">6</button>
+                        <button class="digit-btn" data-digit="7">7</button>
+                        <button class="digit-btn" data-digit="8">8</button>
+                        <button class="digit-btn" data-digit="9">9</button>
+                    </div>
+                    <button id="submit-feedback" disabled>Submit Feedback</button>
+                </div>
+            </div>
+        </main>
+        
+        <footer class="animated-section">
+            <p>AI-Based Handwritten Digit Recognition | Using TensorFlow and CNN</p>
+        </footer>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
