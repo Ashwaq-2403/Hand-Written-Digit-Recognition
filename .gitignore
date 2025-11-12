@@ -47,6 +47,10 @@ Thumbs.db
 # Logs
 *.log
 
+# Large files
+*.zip
+*.tar.gz
+
 # Local development
 .env
 .env.local
